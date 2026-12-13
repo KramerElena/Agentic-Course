@@ -1,4 +1,5 @@
 .env
 .venv
+__pycache__/
 labs/OldVersions
-
+labs/8_labs5_try

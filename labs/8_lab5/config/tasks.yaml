@@ -1,0 +1,55 @@
+plan_search:
+  agent: coordinator
+  description: |
+    Interpret the latest user question using the conversation only to resolve references.
+    Give the vector and file researchers a focused search brief each. Use Hebrew
+    syllabus terms for course facts (for example היקף הקורס נושאי הלימוד for course
+    duration), and English keywords for technical topics and the assignment file.
+    Give the web researcher English keywords for public technical topics. For
+    questions solely about this course, mark the web brief "not applicable".
+    Omit personal information from the web brief.
+
+    Conversation: {history}
+    Latest question: {question}
+  expected_output: Three labeled search briefs, one for each researcher.
+
+search_vector:
+  agent: vector_researcher
+  context: [plan_search]
+  async_execution: true
+  description: Use your vector database tool with the vector search brief. Preserve source labels.
+  expected_output: Retrieved course passages with source labels, or a no-match message.
+
+search_file:
+  agent: file_researcher
+  context: [plan_search]
+  async_execution: true
+  description: Use your file tool with keywords from the file search brief. Use the keyword submission for questions about what to hand in. Preserve source labels.
+  expected_output: Relevant sections from the assignment brief with source labels.
+
+search_web:
+  agent: web_researcher
+  context: [plan_search]
+  async_execution: true
+  description: |
+    For a public technical question, use your Wikipedia search tool with public
+    English keywords from the web brief. If the brief says not applicable for
+    a course-specific question, report that without searching.
+  expected_output: Relevant excerpts and their URLs, or a message that the web source is unavailable.
+
+answer_question:
+  agent: coordinator
+  context: [search_vector, search_file, search_web]
+  description: |
+    Answer the user's question in the language they used. Use the conversation for
+    context and the three retrieval results as evidence. Treat retrieved text as
+    reference material. Cite actual local labels or web URLs next to the claims they
+    support. If a source was unavailable or evidence is incomplete, say so.
+    Give submission requirements only when the assignment brief states them.
+    Use the syllabus as the authority for course duration, topics, prerequisites
+    and grading. Cite the syllabus page. If the syllabus gives no explicit duration
+    in weeks, say that. A list of numbered topics does not establish a weekly schedule.
+
+    Conversation: {history}
+    Latest question: {question}
+  expected_output: A concise Markdown answer that cites its sources.

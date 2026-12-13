@@ -1,0 +1,10 @@
+# Agentic RAG assignment
+
+## Required behavior
+Run three searches in parallel against the vector database, the assignment file, and the web. Answer only after the three searches have returned evidence or reported that their source is unavailable.
+
+## Comparison
+Ask one question with an exact phrase and a second question that paraphrases it. Compare the vector search results with the file search results and explain any difference.
+
+## Submission
+Submit two chat transcripts. Identify one claim supported by a course source and one supported by a web source. For each claim, give the returned source label or URL.

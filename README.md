@@ -138,13 +138,15 @@ Press `Ctrl+Shift+P`, choose **Python: Select Interpreter**, and select the Pyth
 | Lab 1 — Local | `labs/1_lab1/1_lab1.ipynb` | Run the predefined workflow with Ollama. |
 | Lab 1 — Cloud | `labs/1_lab1/1_lab1-cloud.ipynb` | Run the workflow through OpenRouter. |
 | Lab 2 | `labs/2_lab2/2_lab2.ipynb` | Compare model responses and rank them. |
+| Lab 8 — Agentic RAG | [Setup and chat](labs/8_lab5/README.md) | Build a CrewAI assistant that searches three sources in parallel. |
+| Lab 8 — CrewAI practice | [Setup and notebook](labs/8_lab5_try/README.md) | Build a sequential crew using Ollama. |
 
 Read the setup notes at the top of each notebook before running it. Depending on the lab, you may need Ollama running or an API key stored in the project-root `.env` file. Keep API keys private; do not paste them into notebooks or commit them to the project.
 
 ## 9. Run a lab in VS Code
 
 1. Open a `.ipynb` file from the table above.
-2. Click **Select Kernel** and choose the Python environment inside `.venv`.
+2. Click **Select Kernel** and choose the Python environment inside `.venv`. For the Lab 8 practice notebook, use the environment specified in its setup guide.
 3. Click **Run All**, or run one cell at a time with **Shift+Enter**.
 
 If `.venv` is not listed, run `uv sync` again and reopen the notebook. The project environment must contain `ipykernel` to run notebooks.

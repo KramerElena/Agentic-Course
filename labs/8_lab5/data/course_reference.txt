@@ -1,0 +1,9 @@
+Retrieval-augmented generation (RAG) retrieves passages at question time and passes them to a language model as evidence. It can ground answers in a collection that changes independently of model training.
+
+Vector search represents a question and each indexed passage as vectors. A similarity metric ranks the passages. Chunking controls what fits in a retrieval unit, and top-k controls how many results are passed to the model.
+
+Parallel retrieval launches independent searches without waiting for one to finish before starting another. A synthesis task waits for the search results and resolves disagreements before writing an answer.
+
+Source citations let a reader check claims against the retrieved passages. A successful search does not establish that every retrieved passage supports the answer.
+
+Keyword matching looks for terms appearing literally in a source. Semantic embeddings can match related concepts that use different wording. Feature hashing is a lightweight lexical baseline for building vectors without downloading a model.
