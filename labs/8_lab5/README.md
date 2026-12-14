@@ -19,7 +19,7 @@ Retrieval-augmented generation (RAG) gives a language model evidence retrieved f
 
 In this lab, the coordinator first interprets the question and writes a search brief for each specialist. Each specialist turns its brief into a query and can invoke its own CrewAI tool. The coordinator then receives the specialists' evidence and writes a cited answer. The YAML task definitions determine which searches can run in parallel and when synthesis starts.
 
-1. **At startup**, the application reads the syllabus PDF, splits its text into passages, and stores the passages, vectors, and page labels in LanceDB.
+1. **At startup**, the application reads the syllabus PDF, splits its text into passages, and stores each passage with its vector and page number in **LanceDB**, a local vector database that finds passages by comparing their vectors with the query vector.
 2. **During a chat turn**, the vector researcher calls its search tool with a query it generated. The tool vectorizes that query and returns similar passages. The file and web researchers handle the other sources concurrently.
 3. **After retrieval**, the coordinator uses the returned passages as evidence. For facts about this course, such as grading or duration, it relies on the syllabus and cites the relevant page.
 
@@ -57,15 +57,14 @@ uv run python main.py --ask "What must I submit, and what is parallel retrieval?
 
 The planning task completes first. Each specialist references that task and has `async_execution: true`, so CrewAI starts the three searches concurrently. The final task waits for all three by listing them in `context`. [CrewAI task configuration](https://docs.crewai.com/en/concepts/tasks#asynchronous-execution)
 
-The vector tool indexes all extractable text from the bundled [course syllabus](data/syllabus.pdf) and [course_reference.txt](data/course_reference.txt) in LanceDB at startup. It uses feature-hashed token vectors and cosine similarity so the exercise runs without downloading an embedding model. Syllabus matches include their page number. The file tool searches [assignment_brief.txt](data/assignment_brief.txt) directly. The web tool searches English Wikipedia for public technical topics. For course facts such as duration and grading, the coordinator cites the syllabus.
+At startup, the app indexes all extractable text from the bundled [course syllabus](data/syllabus.pdf) and [course_reference.txt](data/course_reference.txt) in LanceDB. It uses feature-hashed token vectors and cosine similarity so the exercise runs without downloading an embedding model. Syllabus matches include their page number. The file tool searches [assignment_brief.txt](data/assignment_brief.txt) directly. The web tool searches English Wikipedia for public technical topics. For course facts such as duration and grading, the coordinator cites the syllabus.
 
-## Exercise
+## Practice
 
-1. Ask what to submit for the assignment and how vector search works. Identify which claims the file, vector database, and web sources support.
-2. Compare a question containing exact course terms with a paraphrase. Explain how feature hashing affects the vector search.
-3. Change the synthesis task's `expected_output` in `tasks.yaml` to ask for a short source table. Restart the chat, rerun the same question, and compare the results.
+Complete the required activities in the [student worksheet](WORKSHEET.md).
+For a printable set of discussion questions in Hebrew, open the [comprehension questions](COMPREHENSION_QUESTIONS.pdf).
 
-### Put a citation next to every course claim
+### Optional extension: Put a citation next to every course claim
 
 1. Ask **How is the course grade calculated?** Save the answer as your baseline.
 2. Open [`config/tasks.yaml`](config/tasks.yaml). In the `description` of `answer_question`, add this instruction: **Place the syllabus page number immediately after each factual claim about the course. If the syllabus does not support a claim, omit it or say that the syllabus does not specify it.**

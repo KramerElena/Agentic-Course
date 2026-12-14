@@ -58,7 +58,7 @@ def main() -> None:
                 "What does retrieval-augmented generation add to a language model?",
             ],
         )
-        interface.launch(server_name="127.0.0.1", inbrowser=True, share=False)
+        interface.launch(inbrowser=True, share=False)
 
 
 if __name__ == "__main__":

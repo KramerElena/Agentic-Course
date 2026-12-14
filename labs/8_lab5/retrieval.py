@@ -64,14 +64,15 @@ def build_index(directory: Path):
             if section:
                 passages.append((source, section))
 
+    rows = [
+        {"source": source, "text": text, "vector": embed(text)}
+        for source, text in passages
+    ]
     database = lancedb.connect(str(directory))
     return database.create_table(
         "course_reference",
         schema=Passage,
-        data=[
-            {"source": source, "text": text, "vector": embed(text)}
-            for source, text in passages
-        ],
+        data=rows,
         mode="overwrite",
     )
 
@@ -104,21 +105,18 @@ class FileSearchTool(BaseTool):
         paragraphs = brief.read_text(encoding="utf-8").strip().split("\n\n")
         keywords = set(terms(query))
 
-        sections = []
-        matches = []
+        scores = {}
         for index, text in enumerate(paragraphs, 1):
             section = f"[{brief.name} §{index}] {text}"
-            sections.append(section)
-            score = len(keywords.intersection(terms(text)))
-            if score:
-                matches.append((score, section))
+            scores[section] = len(keywords.intersection(terms(text)))
 
+        matches = [section for section in scores if scores[section] > 0]
         if matches:
-            matches.sort(key=lambda match: match[0], reverse=True)
-            return "\n\n".join(section for _, section in matches[:FILE_RESULT_COUNT])
+            matches.sort(key=scores.get, reverse=True)
+            return "\n\n".join(matches[:FILE_RESULT_COUNT])
 
         # The bundled brief is short enough to return in full when exact keywords miss.
-        return "No exact keyword match. Full assignment brief:\n\n" + "\n\n".join(sections)
+        return "No exact keyword match. Full assignment brief:\n\n" + "\n\n".join(scores)
 
 
 class WebSearchTool(BaseTool):
