@@ -1,11 +1,13 @@
 """Classic CrewAI project wired to config/agents.yaml and config/tasks.yaml."""
 
+import os
+
 from crewai import Agent, Crew, LLM, Process, Task
 from crewai.project import CrewBase, agent, crew, llm, task, tool
 
 from retrieval import FileSearchTool, VectorSearchTool, WebSearchTool
 
-OLLAMA_URL = "http://100.126.157.125:11434"
+DEFAULT_OLLAMA_URL = "http://localhost:11434"
 OLLAMA_MODEL = "gpt-oss:120b"
 
 
@@ -19,9 +21,11 @@ class AgenticRag:
 
     @llm
     def course_model(self) -> LLM:
+        server_url = os.getenv("OLLAMA_BASE_URL", "").strip() or DEFAULT_OLLAMA_URL
+        server_url = server_url.rstrip("/").removesuffix("/v1")
         return LLM(
             model=f"ollama_chat/{OLLAMA_MODEL}",
-            base_url=OLLAMA_URL,
+            base_url=server_url,
             temperature=0.2,
             timeout=180,
         )

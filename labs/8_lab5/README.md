@@ -2,7 +2,7 @@
   <img src="assets/04_agentic_ai.png" alt="Agentic AI course illustration" width="150">
 </p>
 
-# Lab 8 — Agentic RAG with CrewAI
+# Lab 8 — Multi-Agents Agentic RAG with CrewAI
 
 Build a course chat assistant that searches the syllabus, the assignment brief, and Wikipedia. The coordinator writes a search brief for each specialist and uses the results to answer with citations.
 
@@ -13,7 +13,7 @@ Build a course chat assistant that searches the syllabus, the assignment brief, 
 - Run independent searches in parallel and pass their results to the coordinator.
 - Check that each answer cites a source that supports its claims.
 
-## What makes this Agentic RAG?
+## What makes this Multi-Agents Agentic RAG?
 
 Retrieval-augmented generation (RAG) gives a language model evidence retrieved from a source while it answers a question. In a fixed RAG pipeline, application code searches a collection for each incoming question and adds the results to the answer prompt.
 
@@ -35,7 +35,17 @@ uv sync
 uv run python main.py
 ```
 
-`uv sync` installs Python 3.12 if needed and installs the lab packages in `.venv`. The syllabus is included in the lab folder. The app connects to the course Ollama server at `http://100.126.157.125:11434` with `gpt-oss:120b`. You need access to that server and outbound internet access for Wikipedia.
+`uv sync` installs Python 3.12 if needed and installs the lab packages in `.venv`. The syllabus is included in the lab folder. The app uses `gpt-oss:120b` on an Ollama server. Wikipedia search requires internet access.
+
+### Connect to Ollama
+
+- **Ollama runs on your computer.** Start Ollama and make sure `gpt-oss:120b` is available. The app uses `localhost` by default.
+- **Ollama runs on the lab's Spark server.** Ask your instructor for the address reachable from your classroom computer. Set `OLLAMA_BASE_URL` in the same PowerShell terminal before starting the app. Replace the example hostname with the address you received.
+
+```powershell
+$env:OLLAMA_BASE_URL = "http://SPARK_HOST:11434"
+uv run python main.py
+```
 
 Open the local Gradio URL printed in the terminal and try asking **How is the course grade calculated?** Stop the app with **Ctrl+C** in the terminal.
 

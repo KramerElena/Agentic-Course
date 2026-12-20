@@ -1,4 +1,4 @@
-# Lab 8 — Agentic RAG with CrewAI
+# Lab 8 — Multi-Agents Agentic RAG with CrewAI
 
 **Student worksheet**
 
@@ -7,6 +7,8 @@ Run the course assistant, verify its citations, and compare what happens when it
 ## 1. Run the app and verify a citation
 
 Open a terminal in the `8_lab5` folder and run the following commands. See the [README](README.md) for the full setup instructions.
+
+If Ollama runs on the lab's Spark server, first follow the [connection instructions](README.md#connect-to-ollama) in the same terminal.
 
 ```powershell
 uv sync
@@ -33,7 +35,7 @@ Both runs use `Process.sequential` in [`crew.py`](crew.py). Change only the sche
 
 Use this question in both runs:
 
-> How is the course grade calculated, what must I submit for the Agentic RAG assignment, and what is retrieval-augmented generation? Cite a source for each part of your answer.
+> How is the course grade calculated, what must I submit for the Multi-Agents Agentic RAG assignment, and what is retrieval-augmented generation? Cite a source for each part of your answer.
 
 1. **Parallel retrieval.** Check that `search_vector`, `search_file`, and `search_web` each have `async_execution: true`. Start a new chat, submit the question, and save the answer.
 2. **Sequential retrieval.** Set `async_execution: false` for those three tasks. Keep their `context` fields as they are. Stop the app with **Ctrl+C** and restart it with `uv run python main.py`. In a new chat, ask the same question and save the answer.

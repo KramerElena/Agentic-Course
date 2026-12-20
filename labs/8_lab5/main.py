@@ -50,11 +50,11 @@ def main() -> None:
 
         interface = gr.ChatInterface(
             fn=chat,
-            title="Lab 8 · Agentic RAG",
+            title="Lab 8 · Multi-Agents Agentic RAG",
             description="Ask about RAG or the assignment. Technical search terms may be sent to Wikipedia.",
             examples=[
                 "How is the course grade calculated?",
-                "What must I submit for the Agentic RAG assignment, and how does vector search work?",
+                "What must I submit for the Multi-Agents Agentic RAG assignment, and how does vector search work?",
                 "What does retrieval-augmented generation add to a language model?",
             ],
         )

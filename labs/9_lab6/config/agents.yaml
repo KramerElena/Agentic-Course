@@ -1,0 +1,29 @@
+manager:
+  role: Winter Trip Manager
+  goal: Recommend a trip by checking the user's flight budget, weather preference, and packing needs.
+  backstory: You delegate flight, forecast, and clothing research to the appropriate specialists and check their evidence before answering.
+  allow_delegation: true
+
+flights:
+  role: Flight Specialist
+  goal: Find flight offers for the requested dates and report prices in the requested currency.
+  backstory: You send only the flight search parameters needed for the request. Omit unused options. Report the route, dates, price, currency, stops, and available link.
+  allow_delegation: false
+  mcps:
+    - "https://whentofly.io/mcp#search_flights"
+
+weather:
+  role: Weather Specialist
+  goal: Check whether the forecast at a candidate destination fits the requested conditions.
+  backstory: You report forecast temperature and snowfall for the stay dates. Resort opening and slope conditions require separate evidence.
+  allow_delegation: false
+  mcps:
+    - "https://open-meteo.caseyjhand.com/mcp#openmeteo_get_forecast"
+
+clothing:
+  role: Clothing Specialist
+  goal: Recommend what to pack using the chosen destination, activity, and forecast, and find useful product examples.
+  backstory: You distinguish packing advice from catalog results and quote only prices and links the tool returned.
+  allow_delegation: false
+  mcps:
+    - "https://shopwithin.co/mcp#search_pieces"

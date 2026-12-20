@@ -1,0 +1,67 @@
+check_flights:
+  agent: flights
+  description: |
+    Have the Flight Specialist use search_flights to check offers for the requested route and dates.
+    Use `airport:IATA` for the from/to fields, the departure date for earliest, and the return date for latest.
+    For exact round-trip dates, set min_days and max_days to the length of the stay. For a one-way search set one_way.
+    For an open destination, use the candidates below. Compare matching offers with the flight budget.
+    If the origin, travel dates, budget, or currency is missing, list what the user needs to supply.
+    Candidate destinations: {destinations}
+    Today: {today}
+    Saved travel preferences: {preferences}
+    Apply relevant saved preferences when compatible with the current request. Use fresh tool results for prices.
+    Recent conversation: {history}
+    Latest request: {question}
+  expected_output: Matching flight offers with dates, prices and currencies, budget fit, and any missing or unverified details.
+
+check_weather:
+  agent: weather
+  context: [check_flights]
+  description: |
+    Have the Weather Specialist use openmeteo_get_forecast for the requested destination or candidates with suitable flights.
+    Use the supplied destination coordinates and stay dates. Request temperature_2m_min, temperature_2m_max, and snowfall_sum in daily_variables.
+    Compare temperature and snowfall against the requested conditions. Flag dates beyond the forecast window.
+    If the dates or destination cannot be determined, report which information is missing.
+    Candidate destinations: {destinations}
+    Saved travel preferences: {preferences}
+    Recent conversation: {history}
+    Latest request: {question}
+  expected_output: Forecast locations, dates, temperatures and snowfall for checked candidates, with any limits noted.
+
+recommend_clothing:
+  agent: clothing
+  context: [check_flights, check_weather]
+  description: |
+    Have the Clothing Specialist recommend what to pack based on the activity and the forecast for a suitable destination.
+    Use search_pieces for up to three catalog examples relevant to the trip or an item the user requested.
+    Include prices, currencies and links only when returned. If no destination can be selected, report the missing evidence.
+    Saved travel preferences: {preferences}
+    Recent conversation: {history}
+    Latest request: {question}
+  expected_output: A packing list tied to the activity and forecast, with catalog examples when available.
+
+plan_trip:
+  context: [check_flights, check_weather, recommend_clothing]
+  description: |
+    As manager, synthesize the three specialist task outputs. Use the conversation to understand follow-up questions.
+    Ask for any missing departure airport, departure and return dates (or one-way), and flight budget with currency.
+    Use the supplied destination list. Check flight prices against the flight budget and forecasts against the
+    weather preference. Check more than one candidate when needed. A ski area's forecast describes the weather,
+    so keep ski-area operating conditions outside the recommendation.
+    Only recommend a candidate as meeting both requirements when the results support both. If the forecast
+    is unavailable or dates are outside its range, state which requirement remains unverified.
+    Include the packing advice and catalog examples that apply to the recommended destination.
+    Report clothing prices separately from the flight budget. Include only links returned by tools.
+    Leave out any price, stop count, or link missing from tool
+    results. If the clothing catalog is unavailable, provide packing advice grounded in the forecast and
+    say the product examples could not be verified.
+    Reply in the language used for the latest request.
+
+    Today: {today}
+    Saved travel preferences: {preferences}
+    Use saved preferences only when relevant and compatible with the current request. Never use memory as evidence for current prices or forecasts.
+    Candidate destinations (arrival airport / forecast location):
+    {destinations}
+    Recent conversation: {history}
+    Latest request: {question}
+  expected_output: A clear recommendation or request for missing details, with flight and forecast evidence and a packing list when applicable.

@@ -1,4 +1,4 @@
-# Agentic RAG assignment
+# Multi-Agents Agentic RAG assignment
 
 ## Required behavior
 Run three searches in parallel against the vector database, the assignment file, and the web. Answer only after the three searches have returned evidence or reported that their source is unavailable.
