@@ -2,7 +2,7 @@
 
 ## 1. Compare the crew structures
 
-In Lab 8, three retrieval tasks could overlap, and the answer task depended on their results. Lab 9 declares four tasks in YAML: check flights, check weather, recommend clothing, and combine the results. In the hierarchical process, the manager delegates each specialist task. The `context` lists carry earlier results forward. For example, the clothing task uses the flight and weather results to ground its advice. Each specialist has one MCP-backed tool it can call to do its work.
+In Lab 8, three retrieval tasks could overlap, and the answer task depended on their results. Lab 9 declares four tasks in YAML: check flights, check weather, recommend clothing, and combine the results. In the hierarchical process, the manager delegates each specialist task. The `context` lists carry earlier results forward. For example, the clothing task uses the flight and weather results to ground its advice. The weather specialist uses one MCP tool to find coordinates for the place requested by the traveler and another to fetch its forecast.
 
 Open [crew.py](crew.py) and point out `Process.hierarchical`, `manager_agent`, and the three specialists. Open [tasks.yaml](config/tasks.yaml) and identify the requirements the manager checks: travel dates, flight budget and currency, weather preference, and packing advice.
 
@@ -18,7 +18,7 @@ CrewAI asks the selected specialist's model to choose a tool and supply argument
 
 Open [agents.yaml](config/agents.yaml) and follow the flight specialist's MCP entry. The fragment after the hash selects one tool. Show which arguments come from the user or the manager. Explain that a product suggestion combines two kinds of information: what the agent thinks is appropriate to pack, and which actual product entries the catalog returned.
 
-The specialist class in `crew.py` calls CrewAI's native MCP discovery when hierarchical delegation invokes a specialist directly. The three tool schemas and their implementations come from the MCP servers. The flight, weather, and clothing tasks explain how to use those schemas for this trip.
+The specialist class in `crew.py` calls CrewAI's native MCP discovery when hierarchical delegation invokes a specialist directly. The tool schemas and their implementations come from the MCP servers. The flight, weather, and clothing tasks explain how to use those schemas for this trip.
 
 ## 3. Teach the evidence checks
 
