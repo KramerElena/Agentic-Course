@@ -49,7 +49,9 @@ plan_trip:
   context: [check_flights, check_weather, recommend_clothing]
   description: |
     As manager, synthesize the three specialist task outputs using the confirmed trip details.
-    Ask for missing details only if they prevent a search. A flight budget is optional.
+    The chat has already collected the required trip details. A flight budget is optional.
+    If a provider cannot resolve the place or returns incomplete data, report the available results and name the specific detail needed to retry.
+    Omit follow-up questions about optional preferences, equipment, or accommodation.
     Use the destination and dates chosen by the traveler. Check flight prices against any supplied flight budget and forecasts against the
     weather preference. A ski area's forecast describes the weather,
     so keep ski-area operating conditions outside the recommendation.

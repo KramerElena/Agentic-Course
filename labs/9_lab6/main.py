@@ -32,6 +32,7 @@ class TripRequest(BaseModel):
     activity: str | None
     flight_budget: str | None
     request_notes: str | None = None
+    destination_needs_detail: bool | None = None
 
     def missing_details(self, today: date) -> list[str]:
         has_valid_departure = self.departure_date is not None and self.departure_date >= today
@@ -40,7 +41,7 @@ class TripRequest(BaseModel):
         )
         fields = [
             (self.origin, "departure city or airport"),
-            (self.destination, "destination"),
+            (self.destination and not self.destination_needs_detail, "destination city or resort"),
             (has_valid_departure, "departure date"),
             (self.one_way or has_valid_return, "return date (or one-way)"),
         ]
@@ -82,6 +83,9 @@ def read_trip_request(
             "Use the last assistant question to interpret a short answer. With no saved details, use earlier user turns too. "
             "A city in the country already specified as the destination may refine that destination. "
             "Do not treat it as the origin unless the user specifies that they are leaving from it. "
+            "Set destination_needs_detail to true if the effective destination (new or saved) is only a country, "
+            "a broad region, or an ambiguous name that cannot identify one place for flight and weather searches. "
+            "Set it to false when the user identifies a specific city, resort, or airport. "
             "A broad period such as 'late December' or 'next week' is not an exact date. "
             "Write all text fields in English, transliterating place names as needed. "
             "In request_notes keep an English summary of extra instructions for this trip, such as "
@@ -180,7 +184,7 @@ def chat_with_trip(message: str, history: list[dict], saved: dict | None) -> tup
     preferences, memory_warning = recall_preferences(message, trip)
     inputs = {
         "today": today.isoformat(),
-        "trip_request": request.model_dump_json(),
+        "trip_request": request.model_dump_json(exclude={"destination_needs_detail"}),
         "preferences": preferences,
     }
     answer = trip.crew().kickoff(inputs=inputs).raw
